@@ -1,0 +1,64 @@
+/* ExoRingPy site styling, layered on the PyData Sphinx theme. */
+:root {
+  --exr-blue: #257de0;
+  --exr-card-border: var(--pst-color-border);
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: center;
+  margin: 1rem 0 2.5rem;
+}
+.hero h1 { font-size: 2.6rem; margin: 0 0 .5rem; line-height: 1.1; }
+.hero .tagline { font-size: 1.2rem; color: var(--pst-color-text-muted); margin-bottom: 1.25rem; }
+.hero img { width: 100%; border-radius: 10px; border: 1px solid var(--exr-card-border); }
+.hero .buttons a {
+  display: inline-block;
+  padding: .55rem 1.1rem;
+  border-radius: 6px;
+  margin: 0 .5rem .5rem 0;
+  font-weight: 600;
+  text-decoration: none;
+}
+.hero .buttons a.primary { background: var(--exr-blue); color: #fff; }
+.hero .buttons a.secondary { border: 1px solid var(--exr-card-border); color: var(--pst-color-text-base); }
+.hero pre { margin: .75rem 0 0; }
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.cards a.card {
+  display: block;
+  border: 1px solid var(--exr-card-border);
+  border-radius: 10px;
+  padding: 1rem 1.1rem;
+  text-decoration: none;
+  color: var(--pst-color-text-base);
+  transition: border-color .15s, transform .15s;
+}
+.cards a.card:hover { border-color: var(--exr-blue); transform: translateY(-2px); }
+.cards a.card strong { display: block; font-size: 1.05rem; margin-bottom: .3rem; color: var(--exr-blue); }
+.cards a.card span { color: var(--pst-color-text-muted); font-size: .93rem; }
+
+.stat-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+.stat-row div { border-left: 3px solid var(--exr-blue); padding: .2rem 0 .2rem .8rem; }
+.stat-row b { display: block; font-size: 1.5rem; }
+.stat-row span { color: var(--pst-color-text-muted); font-size: .9rem; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 2rem; }
+}
+
+/* Hide the title of pages that render their own hero heading. */
+.hide-title > h1:first-child { display: none; }

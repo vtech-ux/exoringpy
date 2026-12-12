@@ -1,0 +1,44 @@
+{
+  "batman": {
+    "max_diff_ppm": 0.0064069708427538785,
+    "max_diff_percent_of_depth": 5.394646053560393e-05,
+    "time_exoringpy_ms": 234.34540000744164,
+    "time_batman_ms": 0.15459989663213491,
+    "n_points": 2000
+  },
+  "pyppluss": {
+    "n_systems": 40,
+    "uniform_max_diff_ppm": 0.0018202032103786792,
+    "quadratic_default_max_diff_ppm": 7.915876856223747,
+    "quadratic_default_max_diff_percent": 0.02472010325650794,
+    "quadratic_precise_max_diff_ppm": 0.13066812121209637,
+    "quadratic_precise_max_diff_percent": 0.00016666813692606985,
+    "time_exoringpy_s": 3.0058602002682164,
+    "time_pyppluss_s": 10.531859499635175
+  },
+  "grid": {
+    "rows": [
+      {
+        "resolution": 200,
+        "max_diff_ppm": 5.226021546169465,
+        "time_ms": 4.908400005660951
+      },
+      {
+        "resolution": 400,
+        "max_diff_ppm": 10.458084419769435,
+        "time_ms": 27.45279995724559
+      },
+      {
+        "resolution": 800,
+        "max_diff_ppm": 0.3729144702653564,
+        "time_ms": 204.66220006346703
+      },
+      {
+        "resolution": 1600,
+        "max_diff_ppm": 0.07490664808524825,
+        "time_ms": 1221.3637999957427
+      }
+    ],
+    "boundary_time_ms": 6.311199977062643
+  }
+}
