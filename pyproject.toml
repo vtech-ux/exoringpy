@@ -18,8 +18,15 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Astronomy",
 ]
 
+[project.urls]
+Homepage = "https://exoringpy.vercel.app"
+Documentation = "https://exoringpy.vercel.app"
+Source = "https://github.com/vtech-ux/exoringpy"
+Issues = "https://github.com/vtech-ux/exoringpy/issues"
+
 [project.optional-dependencies]
 data = ["lightkurve>=2.4"]
+bayes = ["emcee>=3", "dynesty>=2"]
 test = ["pytest>=7"]
 
 [tool.setuptools.packages.find]

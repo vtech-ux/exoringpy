@@ -13,3 +13,4 @@ docs/auto_tutorials/
 docs/auto_gallery/
 docs/generated/
 site/.buildinfo*
+dist/

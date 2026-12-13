@@ -233,8 +233,19 @@ class Occulter:
 # --------------------------------------------------------------------------------------------------
 
 
-def _polygon_intensity_integral(vertices, cx, cy, ld: LimbDarkening, nodes, weights):
-    """Integral of I(r) over a polygon translated to each centre (cx[k], cy[k]).  Shape (T,)."""
+def _H(ld: LimbDarkening, r2):
+    """H(r) = G(r) / r^2, with its finite limit 1/2 at r = 0."""
+    safe = r2 > 1e-24
+    r2s = np.where(safe, r2, 1.0)
+    return np.where(safe, ld.cumulative_r2(r2s) / r2s, 0.5)
+
+
+def _polygon_intensity_integral(vertices, cx, cy, ld: LimbDarkening, nodes, weights, inside: bool = False):
+    """Integral of I(r) over a polygon translated to each centre (cx[k], cy[k]).  Shape (T,).
+
+    ``inside=True`` promises that the whole polygon lies on the stellar disk for every centre,
+    which skips the limb-crossing geometry (the common case, and about twice as fast).
+    """
     d = np.roll(vertices, -1, axis=0) - vertices  # (N, 2) edge vectors, same for every time
     A = np.sum(d * d, axis=1)  # |d|^2
     p1x = vertices[None, :, 0] + cx[:, None]  # (T, N)
@@ -242,6 +253,12 @@ def _polygon_intensity_integral(vertices, cx, cy, ld: LimbDarkening, nodes, weig
     e = p1x * d[:, 0] + p1y * d[:, 1]  # p1 . d
     P = p1x * p1x + p1y * p1y  # |p1|^2
     c = p1x * d[:, 1] - p1y * d[:, 0]  # cross(p1, d)
+
+    if inside:
+        inner = np.zeros_like(P)
+        for x_g, w_g in zip(nodes, weights):
+            inner += w_g * _H(ld, P + x_g * (2.0 * e + x_g * A))
+        return (c * inner).sum(axis=1)
 
     # Where does each edge cross the stellar limb (|p1 + s d| = 1)?
     disc = e * e - A * (P - 1.0)
@@ -260,10 +277,7 @@ def _polygon_intensity_integral(vertices, cx, cy, ld: LimbDarkening, nodes, weig
     inner = np.zeros_like(P)
     for x_g, w_g in zip(nodes, weights):
         s = t1 + span * x_g
-        r2 = P + s * (2.0 * e + s * A)
-        safe = r2 > 1e-24
-        H = np.where(safe, ld.cumulative(np.sqrt(np.where(safe, r2, 1.0))) / np.where(safe, r2, 1.0), 0.5)
-        inner += w_g * H
+        inner += w_g * _H(ld, np.minimum(P + s * (2.0 * e + s * A), 1.0))
     total += c * span * inner
     return total.sum(axis=1)
 
@@ -294,12 +308,16 @@ def occulted_flux(
     nodes, weights = 0.5 * (g + 1.0), 0.5 * w
     polygons = [(wt, region.polygon(n_vertices)) for wt, region in occulter.terms]
 
-    idx = np.flatnonzero(overlap)
+    dist = np.hypot(x, y)
     for wt, poly in polygons:
+        reach = float(np.max(np.hypot(poly[:, 0], poly[:, 1])))
         step = max(1, chunk // len(poly))
-        for start in range(0, idx.size, step):
-            sel = idx[start : start + step]
-            out[sel] += wt * _polygon_intensity_integral(poly, x[sel], y[sel], ld, nodes, weights)
+        on_disk = dist + reach < 1.0 - 1e-9  # polygon entirely on the star: no limb crossings
+        for inside, mask in ((True, on_disk), (False, overlap & ~on_disk)):
+            idx = np.flatnonzero(mask)
+            for start in range(0, idx.size, step):
+                sel = idx[start : start + step]
+                out[sel] += wt * _polygon_intensity_integral(poly, x[sel], y[sel], ld, nodes, weights, inside)
 
     out /= ld.total_flux
     return out.reshape(shape)

@@ -14,7 +14,7 @@ ExoRingPy
          <a class="secondary" href="mission.html">Our mission</a>
          <a class="secondary" href="https://github.com/vtech-ux/exoringpy">GitHub</a>
        </div>
-       <pre><code>pip install git+https://github.com/vtech-ux/exoringpy</code></pre>
+       <pre><code>pip install exoringpy</code></pre>
      </div>
      <div><img src="_static/transit.gif" alt="A ringed planet crossing a limb-darkened star while its light curve is traced out"></div>
    </div>

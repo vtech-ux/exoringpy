@@ -2,6 +2,8 @@
 
 **Model the transit light curves of ringed and oblate exoplanets in Python.**
 
+📖 **Documentation, tutorials and gallery: [exoringpy.vercel.app](https://exoringpy.vercel.app)**
+
 When a spherical planet crosses its star, the light curve is a symmetric U-shaped dip. A planet
 with Saturn-like rings blocks more light, starts dimming earlier, ends later, and, when the rings
 are tilted on the sky and the planet crosses off-centre, produces an *asymmetric* dip with
@@ -9,7 +11,7 @@ distinctive kinks at ingress and egress. ExoRingPy computes these light curves f
 planet, ring system and orbit, fits them to data, and tells you whether rings are statistically
 preferred over a plain planet.
 
-![Split-screen transit animation](docs/images/transit.gif)
+![Split-screen transit animation](https://raw.githubusercontent.com/vtech-ux/exoringpy/main/docs/images/transit.gif)
 
 ## Features
 
@@ -32,7 +34,7 @@ preferred over a plain planet.
 ## Installation
 
 ```bash
-pip install git+https://github.com/vtech-ux/exoringpy
+pip install exoringpy
 # or, from a clone of this repository:
 pip install -e .            # the library
 pip install -e ".[data]"    # also installs lightkurve, for downloading Kepler/K2/TESS data
@@ -63,7 +65,7 @@ fig, axes = plotting.plot_comparison(model)              # rings vs. no rings
 plotting.animate_transit(model, filename="transit.gif")  # split-screen animation
 ```
 
-![Ringed vs. plain planet](docs/images/ringed_vs_plain.png)
+![Ringed vs. plain planet](https://raw.githubusercontent.com/vtech-ux/exoringpy/main/docs/images/ringed_vs_plain.png)
 
 ### Fitting data and testing for rings
 
@@ -158,7 +160,7 @@ model. Rerun the comparisons with `pip install batman-package pyppluss` and
 | `examples/benchmark.py` | Accuracy and speed against exact references, the pixel grid and batman |
 | `examples/fit_real_data.py` | Fits the K2 transit of HIP 41378 f with and without rings (needs lightkurve) |
 
-![Forward scattering horns](docs/images/forward_scattering.png)
+![Forward scattering horns](https://raw.githubusercontent.com/vtech-ux/exoringpy/main/docs/images/forward_scattering.png)
 
 ## Limitations
 

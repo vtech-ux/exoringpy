@@ -16,6 +16,7 @@ Quick start::
     flux = model.light_curve(time)
 """
 
+from . import bayes
 from .fitting import FitResult, compare, estimate_noise, fit, get_param, set_params
 from .geometry import Occulter, Region, occulted_flux, occulted_flux_grid, project
 from .lightcurve import TransitModel, light_curve

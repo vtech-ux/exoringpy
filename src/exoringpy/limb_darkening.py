@@ -100,10 +100,32 @@ class LimbDarkening:
 
     def cumulative(self, r):
         """G(r) = integral_0^min(r,1) I(r') r' dr'.  Constant (= G(1)) for r >= 1."""
-        mu = self._mu(np.minimum(np.asarray(r, dtype=float), 1.0))
-        out = np.zeros_like(mu)
+        r = np.asarray(r, dtype=float)
+        return self.cumulative_r2(r * r)
+
+    def cumulative_r2(self, r2):
+        """G as a function of r**2 (saves a square root in the hot loop of the geometry engine)."""
+        mu2 = np.clip(1.0 - np.asarray(r2, dtype=float), 0.0, None)
+        mu = None
+        out = np.zeros_like(mu2)
         for a, p in zip(self._a, self._p):
-            out = out + a * (1.0 - mu ** (p + 2.0)) / (p + 2.0)
+            # mu**(p+2) = mu2 * mu**p, with fast paths for the common exponents.
+            if p == 0.0:
+                term = mu2
+            elif p == 2.0:
+                term = mu2 * mu2
+            else:
+                if mu is None:
+                    mu = np.sqrt(mu2)
+                if p == 1.0:
+                    term = mu2 * mu
+                elif p == 0.5:
+                    term = mu2 * np.sqrt(mu)
+                elif p == 1.5:
+                    term = mu2 * mu * np.sqrt(mu)
+                else:
+                    term = mu2 * mu**p
+            out += a * (1.0 - term) / (p + 2.0)
         return out
 
     def is_physical(self, n: int = 512) -> bool:
