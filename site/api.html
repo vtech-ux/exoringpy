@@ -1297,6 +1297,244 @@ different models fitted to the same data stay comparable.</p></li>
 </dl>
 </dd></dl>
 
+<p id="module-exoringpy.bayes">Bayesian inference: priors, a log-posterior for transit models, and an emcee wrapper.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">exoringpy</span><span class="w"> </span><span class="kn">import</span> <span class="n">bayes</span>
+
+<span class="n">priors</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">&quot;rp&quot;</span><span class="p">:</span> <span class="n">bayes</span><span class="o">.</span><span class="n">Uniform</span><span class="p">(</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">),</span>
+    <span class="s2">&quot;b&quot;</span><span class="p">:</span> <span class="n">bayes</span><span class="o">.</span><span class="n">Uniform</span><span class="p">(</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">1.0</span><span class="p">),</span>
+    <span class="s2">&quot;t0&quot;</span><span class="p">:</span> <span class="n">bayes</span><span class="o">.</span><span class="n">Uniform</span><span class="p">(</span><span class="o">-</span><span class="mf">0.05</span><span class="p">,</span> <span class="mf">0.05</span><span class="p">),</span>
+    <span class="s2">&quot;q1&quot;</span><span class="p">:</span> <span class="n">bayes</span><span class="o">.</span><span class="n">Uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">&quot;q2&quot;</span><span class="p">:</span> <span class="n">bayes</span><span class="o">.</span><span class="n">Uniform</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span>   <span class="c1"># limb darkening (Kipping 2013)</span>
+<span class="p">}</span>
+<span class="n">post</span> <span class="o">=</span> <span class="n">bayes</span><span class="o">.</span><span class="n">Posterior</span><span class="p">(</span><span class="n">model</span><span class="p">,</span> <span class="n">time</span><span class="p">,</span> <span class="n">flux</span><span class="p">,</span> <span class="n">flux_err</span><span class="p">,</span> <span class="n">priors</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">post</span><span class="o">.</span><span class="n">sample</span><span class="p">(</span><span class="n">n_walkers</span><span class="o">=</span><span class="mi">32</span><span class="p">,</span> <span class="n">n_steps</span><span class="o">=</span><span class="mi">3000</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">result</span><span class="o">.</span><span class="n">summary</span><span class="p">())</span>
+</pre></div>
+</div>
+<p>Parameter names follow <a class="reference internal" href="#module-exoringpy.fitting" title="exoringpy.fitting"><code class="xref py py-mod docutils literal notranslate"><span class="pre">exoringpy.fitting</span></code></a> (dotted paths or aliases).  Extra names:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">q1</span></code>, <code class="docutils literal notranslate"><span class="pre">q2</span></code>: the Kipping (2013) re-parametrisation of quadratic limb darkening.  Uniform
+priors on [0, 1] sample exactly the physically allowed (u1, u2) region.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">r_in_frac</span></code>: the ring’s inner edge as a fraction of the way from the planet’s surface to the
+outer edge, <code class="docutils literal notranslate"><span class="pre">r_in</span> <span class="pre">=</span> <span class="pre">1</span> <span class="pre">+</span> <span class="pre">r_in_frac</span> <span class="pre">*</span> <span class="pre">(r_out</span> <span class="pre">-</span> <span class="pre">1)</span></code>.  Unlike sampling r_in directly, every value
+in [0, 1) is a valid geometry.</p></li>
+</ul>
+<p><a class="reference internal" href="#exoringpy.bayes.Posterior.sample" title="exoringpy.bayes.Posterior.sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Posterior.sample()</span></code></a> runs MCMC (emcee); <a class="reference internal" href="#exoringpy.bayes.Posterior.nested" title="exoringpy.bayes.Posterior.nested"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Posterior.nested()</span></code></a> runs nested sampling
+(dynesty), which also returns the Bayesian evidence for model comparison.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="exoringpy.bayes.Uniform">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">exoringpy.bayes.</span></span><span class="sig-name descname"><span class="pre">Uniform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">low</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">high</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#Uniform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.Uniform" title="Link to this definition">#</a></dt>
+<dd><p>Flat prior on [low, high].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>low</strong> (<em>float</em>)</p></li>
+<li><p><strong>high</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="exoringpy.bayes.Uniform.ppf">
+<span class="sig-name descname"><span class="pre">ppf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#Uniform.ppf"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.Uniform.ppf" title="Link to this definition">#</a></dt>
+<dd><p>Inverse CDF: maps u in [0, 1] onto the prior (used by nested sampling).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>u</strong> (<em>float</em>)</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>float</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="exoringpy.bayes.Normal">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">exoringpy.bayes.</span></span><span class="sig-name descname"><span class="pre">Normal</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mean</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">low</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">-inf</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">high</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">inf</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#Normal"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.Normal" title="Link to this definition">#</a></dt>
+<dd><p>Gaussian prior, optionally truncated to [low, high].</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>mean</strong> (<em>float</em>)</p></li>
+<li><p><strong>sd</strong> (<em>float</em>)</p></li>
+<li><p><strong>low</strong> (<em>float</em>)</p></li>
+<li><p><strong>high</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="exoringpy.bayes.LogUniform">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">exoringpy.bayes.</span></span><span class="sig-name descname"><span class="pre">LogUniform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">low</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">high</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#LogUniform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.LogUniform" title="Link to this definition">#</a></dt>
+<dd><p>Prior flat in log(x) on [low, high] (scale-invariant).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>low</strong> (<em>float</em>)</p></li>
+<li><p><strong>high</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="exoringpy.bayes.kipping_to_quadratic">
+<span class="sig-prename descclassname"><span class="pre">exoringpy.bayes.</span></span><span class="sig-name descname"><span class="pre">kipping_to_quadratic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">q1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">q2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#kipping_to_quadratic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.kipping_to_quadratic" title="Link to this definition">#</a></dt>
+<dd><p>Kipping (2013) (q1, q2) in [0,1]^2 -&gt; quadratic coefficients (u1, u2).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>q1</strong> (<em>float</em>)</p></li>
+<li><p><strong>q2</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="exoringpy.bayes.Posterior">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">exoringpy.bayes.</span></span><span class="sig-name descname"><span class="pre">Posterior</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flux</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">flux_err</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">priors</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#Posterior"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.Posterior" title="Link to this definition">#</a></dt>
+<dd><p>log P(theta | data) for a transit model with Gaussian, independent noise.</p>
+<p>Instances are picklable, so they work with <code class="docutils literal notranslate"><span class="pre">multiprocessing</span></code> pools.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>model</strong> (<a class="reference internal" href="#exoringpy.lightcurve.TransitModel" title="exoringpy.lightcurve.TransitModel"><em>TransitModel</em></a>)</p></li>
+<li><p><strong>priors</strong> (<em>Mapping</em><em>[</em><em>str</em><em>, </em><em>object</em><em>]</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="exoringpy.bayes.Posterior.prior_transform">
+<span class="sig-name descname"><span class="pre">prior_transform</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">u</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#Posterior.prior_transform"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.Posterior.prior_transform" title="Link to this definition">#</a></dt>
+<dd><p>Map a point of the unit cube onto the priors (for nested sampling).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="exoringpy.bayes.Posterior.nested">
+<span class="sig-name descname"><span class="pre">nested</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_live</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">400</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pool</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">queue_size</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dlogz</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">sample</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'rwalk'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">print_progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#Posterior.nested"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.Posterior.nested" title="Link to this definition">#</a></dt>
+<dd><p>Nested sampling with dynesty.  Returns posterior samples and the log-evidence ln Z.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_live</strong> (<em>int</em>)</p></li>
+<li><p><strong>queue_size</strong> (<em>int</em>)</p></li>
+<li><p><strong>dlogz</strong> (<em>float</em>)</p></li>
+<li><p><strong>sample</strong> (<em>str</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+<li><p><strong>print_progress</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#exoringpy.bayes.NestedResult" title="exoringpy.bayes.NestedResult"><em>NestedResult</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="exoringpy.bayes.Posterior.sample">
+<span class="sig-name descname"><span class="pre">sample</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n_walkers</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">32</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">3000</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scatter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.001</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pool</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">progress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#Posterior.sample"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.Posterior.sample" title="Link to this definition">#</a></dt>
+<dd><p>Run emcee from a tight ball around <code class="docutils literal notranslate"><span class="pre">start</span></code> (default: the model’s current values).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>n_walkers</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_steps</strong> (<em>int</em>)</p></li>
+<li><p><strong>start</strong> (<em>Sequence</em><em>[</em><em>float</em><em>] </em><em>| </em><em>None</em>)</p></li>
+<li><p><strong>scatter</strong> (<em>float</em>)</p></li>
+<li><p><strong>seed</strong> (<em>int</em>)</p></li>
+<li><p><strong>progress</strong> (<em>bool</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#exoringpy.bayes.MCMCResult" title="exoringpy.bayes.MCMCResult"><em>MCMCResult</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="exoringpy.bayes.NestedResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">exoringpy.bayes.</span></span><span class="sig-name descname"><span class="pre">NestedResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">samples</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_z</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_z_err</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_log_like</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">best</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_calls</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_points</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#NestedResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.NestedResult" title="Link to this definition">#</a></dt>
+<dd><p>Output of <a class="reference internal" href="#exoringpy.bayes.Posterior.nested" title="exoringpy.bayes.Posterior.nested"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Posterior.nested()</span></code></a>: equally weighted samples and the evidence.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>names</strong> (<em>tuple</em>)</p></li>
+<li><p><strong>samples</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>log_z</strong> (<em>float</em>)</p></li>
+<li><p><strong>log_z_err</strong> (<em>float</em>)</p></li>
+<li><p><strong>max_log_like</strong> (<em>float</em>)</p></li>
+<li><p><strong>best</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>n_calls</strong> (<em>int</em>)</p></li>
+<li><p><strong>n_points</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="exoringpy.bayes.bayes_factor_verdict">
+<span class="sig-prename descclassname"><span class="pre">exoringpy.bayes.</span></span><span class="sig-name descname"><span class="pre">bayes_factor_verdict</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">log_z_a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_z_b</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#bayes_factor_verdict"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.bayes_factor_verdict" title="Link to this definition">#</a></dt>
+<dd><p>Interpret ln(Z_a / Z_b) on the Kass &amp; Raftery (1995) scale.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>log_z_a</strong> (<em>float</em>)</p></li>
+<li><p><strong>log_z_b</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p>str</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="exoringpy.bayes.MCMCResult">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">exoringpy.bayes.</span></span><span class="sig-name descname"><span class="pre">MCMCResult</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">names</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">chain</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_prob</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_like</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">n_points</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">acceptance</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#MCMCResult"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.MCMCResult" title="Link to this definition">#</a></dt>
+<dd><p>Chains and summaries from <a class="reference internal" href="#exoringpy.bayes.Posterior.sample" title="exoringpy.bayes.Posterior.sample"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Posterior.sample()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>names</strong> (<em>tuple</em>)</p></li>
+<li><p><strong>chain</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>log_prob</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>log_like</strong> (<em>ndarray</em>)</p></li>
+<li><p><strong>n_points</strong> (<em>int</em>)</p></li>
+<li><p><strong>acceptance</strong> (<em>float</em>)</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="exoringpy.bayes.MCMCResult.samples">
+<span class="sig-name descname"><span class="pre">samples</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">burn</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">thin</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/bayes.html#MCMCResult.samples"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.bayes.MCMCResult.samples" title="Link to this definition">#</a></dt>
+<dd><p>Flattened posterior samples after discarding <code class="docutils literal notranslate"><span class="pre">burn</span></code> steps (default: first half).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>burn</strong> (<em>int</em><em> | </em><em>None</em>)</p></li>
+<li><p><strong>thin</strong> (<em>int</em>)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>ndarray</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="exoringpy.bayes.MCMCResult.best">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">best</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="pre">ndarray</span></span><a class="headerlink" href="#exoringpy.bayes.MCMCResult.best" title="Link to this definition">#</a></dt>
+<dd><p>Parameters at the highest posterior probability found.</p>
+</dd></dl>
+
+</dd></dl>
+
 <p id="module-exoringpy.plotting">Matplotlib views: the sky picture, light curves, comparisons and a split-screen animation.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="exoringpy.plotting.draw_sky">
@@ -1482,6 +1720,26 @@ an observation needs to detect.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.fitting.estimate_noise"><code class="docutils literal notranslate"><span class="pre">estimate_noise()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.fitting.fit"><code class="docutils literal notranslate"><span class="pre">fit()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.fitting.compare"><code class="docutils literal notranslate"><span class="pre">compare()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.Uniform"><code class="docutils literal notranslate"><span class="pre">Uniform</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.Uniform.ppf"><code class="docutils literal notranslate"><span class="pre">Uniform.ppf()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.Normal"><code class="docutils literal notranslate"><span class="pre">Normal</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.LogUniform"><code class="docutils literal notranslate"><span class="pre">LogUniform</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.kipping_to_quadratic"><code class="docutils literal notranslate"><span class="pre">kipping_to_quadratic()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.Posterior"><code class="docutils literal notranslate"><span class="pre">Posterior</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.Posterior.prior_transform"><code class="docutils literal notranslate"><span class="pre">Posterior.prior_transform()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.Posterior.nested"><code class="docutils literal notranslate"><span class="pre">Posterior.nested()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.Posterior.sample"><code class="docutils literal notranslate"><span class="pre">Posterior.sample()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.NestedResult"><code class="docutils literal notranslate"><span class="pre">NestedResult</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.bayes_factor_verdict"><code class="docutils literal notranslate"><span class="pre">bayes_factor_verdict()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.MCMCResult"><code class="docutils literal notranslate"><span class="pre">MCMCResult</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.MCMCResult.samples"><code class="docutils literal notranslate"><span class="pre">MCMCResult.samples()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.bayes.MCMCResult.best"><code class="docutils literal notranslate"><span class="pre">MCMCResult.best</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.plotting.draw_sky"><code class="docutils literal notranslate"><span class="pre">draw_sky()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.plotting.plot_light_curve"><code class="docutils literal notranslate"><span class="pre">plot_light_curve()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.plotting.plot_comparison"><code class="docutils literal notranslate"><span class="pre">plot_comparison()</span></code></a></li>

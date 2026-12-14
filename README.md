@@ -35,12 +35,16 @@ preferred over a plain planet.
 
 ```bash
 pip install exoringpy
-# or, from a clone of this repository:
-pip install -e .            # the library
-pip install -e ".[data]"    # also installs lightkurve, for downloading Kepler/K2/TESS data
 ```
 
-Requires Python 3.9+, NumPy, SciPy and Matplotlib.
+Requires Python 3.9+; NumPy, SciPy and Matplotlib are installed automatically. Optional extras:
+
+```bash
+pip install "exoringpy[bayes]"   # emcee + dynesty, for MCMC and nested sampling
+pip install "exoringpy[data]"    # lightkurve, for Kepler/K2/TESS data
+```
+
+**Contributing:** clone the repository, then `pip install -e ".[test,bayes]"` and run `pytest`.
 
 ## Quick start
 

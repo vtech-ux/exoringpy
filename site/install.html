@@ -445,45 +445,39 @@
                   
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
-<p>ExoRingPy needs Python 3.9 or newer, with NumPy, SciPy and Matplotlib (installed automatically).</p>
-<section id="from-pypi">
-<h2>From PyPI<a class="headerlink" href="#from-pypi" title="Link to this heading">#</a></h2>
+<p>ExoRingPy is on <a class="reference external" href="https://pypi.org/project/exoringpy/">PyPI</a>. Install it with pip:</p>
 <div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>exoringpy
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;exoringpy[bayes]&quot;</span><span class="w">   </span><span class="c1"># adds emcee and dynesty for MCMC / nested sampling</span>
-pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;exoringpy[data]&quot;</span><span class="w">    </span><span class="c1"># adds lightkurve for Kepler, K2 and TESS data</span>
 </pre></div>
 </div>
-</section>
-<section id="from-a-local-copy-for-development">
-<h2>From a local copy (for development)<a class="headerlink" href="#from-a-local-copy-for-development" title="Link to this heading">#</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vtech-ux/exoringpy
-<span class="nb">cd</span><span class="w"> </span>exoringpy
-pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[test]&quot;</span>
-pytest
-</pre></div>
-</div>
-</section>
+<p>It needs Python 3.9 or newer. NumPy, SciPy and Matplotlib are installed automatically.</p>
 <section id="optional-extras">
 <h2>Optional extras<a class="headerlink" href="#optional-extras" title="Link to this heading">#</a></h2>
+<p>Add extra features by naming them in brackets:</p>
 <div class="pst-scrollable-table-container"><table class="table">
+<colgroup>
+<col style="width: 40.0%" />
+<col style="width: 60.0%" />
+</colgroup>
 <thead>
-<tr class="row-odd"><th class="head"><p>Package</p></th>
-<th class="head"><p>Used for</p></th>
+<tr class="row-odd"><th class="head"><p>Command</p></th>
+<th class="head"><p>Adds</p></th>
 </tr>
 </thead>
 <tbody>
-<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lightkurve</span></code></p></td>
-<td><p>Downloading Kepler, K2 and TESS light curves (<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">&quot;.[data]&quot;</span></code>)</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;exoringpy[bayes]&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">emcee</span></code> and <code class="docutils literal notranslate"><span class="pre">dynesty</span></code>, for MCMC and nested sampling (<a class="reference internal" href="api.html#module-exoringpy.bayes" title="exoringpy.bayes"><code class="xref py py-mod docutils literal notranslate"><span class="pre">exoringpy.bayes</span></code></a>)</p></td>
 </tr>
-<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">batman-package</span></code>, <code class="docutils literal notranslate"><span class="pre">pyppluss</span></code></p></td>
-<td><p>Running the cross-validation benchmarks</p></td>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;exoringpy[data]&quot;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lightkurve</span></code>, for downloading Kepler, K2 and TESS light curves</p></td>
 </tr>
-<tr class="row-even"><td><p>Pillow / ffmpeg</p></td>
-<td><p>Saving animations as GIF / MP4</p></td>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">&quot;exoringpy[bayes,data]&quot;</span></code></p></td>
+<td><p>Both of the above</p></td>
 </tr>
 </tbody>
 </table>
 </div>
+<p>Saving animations as GIFs uses Pillow, which comes with Matplotlib; MP4 files also need
+<a class="reference external" href="https://ffmpeg.org/">ffmpeg</a>.</p>
 </section>
 <section id="check-it-works">
 <h2>Check it works<a class="headerlink" href="#check-it-works" title="Link to this heading">#</a></h2>
@@ -493,6 +487,25 @@ pytest
 <span class="go">0.97865</span>
 </pre></div>
 </div>
+</section>
+<section id="upgrading">
+<h2>Upgrading<a class="headerlink" href="#upgrading" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>--upgrade<span class="w"> </span>exoringpy
+</pre></div>
+</div>
+</section>
+<section id="for-contributors">
+<h2>For contributors<a class="headerlink" href="#for-contributors" title="Link to this heading">#</a></h2>
+<p>To work on ExoRingPy itself, clone the repository and install it in editable mode with the test
+dependencies:</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>git<span class="w"> </span>clone<span class="w"> </span>https://github.com/vtech-ux/exoringpy
+<span class="nb">cd</span><span class="w"> </span>exoringpy
+pip<span class="w"> </span>install<span class="w"> </span>-e<span class="w"> </span><span class="s2">&quot;.[test,bayes]&quot;</span>
+pytest
+</pre></div>
+</div>
+<p>The cross-validation tests and benchmarks also use <code class="docutils literal notranslate"><span class="pre">batman-package</span></code> and <code class="docutils literal notranslate"><span class="pre">pyppluss</span></code>
+(<code class="docutils literal notranslate"><span class="pre">pip</span> <span class="pre">install</span> <span class="pre">batman-package</span> <span class="pre">pyppluss</span></code>); those tests are skipped if they’re not installed.</p>
 </section>
 </section>
 
@@ -543,10 +556,10 @@ pytest
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-pypi">From PyPI</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-local-copy-for-development">From a local copy (for development)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-extras">Optional extras</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-it-works">Check it works</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upgrading">Upgrading</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#for-contributors">For contributors</a></li>
 </ul>
   </nav></div>
 

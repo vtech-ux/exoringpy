@@ -51,5 +51,8 @@ Modules
 .. automodule:: exoringpy.fitting
    :members:
 
+.. automodule:: exoringpy.bayes
+   :members: Uniform, Normal, LogUniform, Posterior, MCMCResult, NestedResult, bayes_factor_verdict, kipping_to_quadratic, quadratic_to_kipping
+
 .. automodule:: exoringpy.plotting
    :members:
