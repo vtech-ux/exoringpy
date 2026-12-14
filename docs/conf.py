@@ -78,12 +78,13 @@ html_sidebars = {"index": [], "mission": [], "install": []}
 
 # --------------------------------------------------------------------------- Google tag
 # Google asks for its tag immediately after <head>.  Theme templates put their own tags first, so
-# the tag is inserted into every generated page once the build has finished.
-GOOGLE_TAG = """<head>
-<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56GPKXCG"></script>
+# the tag is inserted into every generated page once the build has finished.  Any earlier copy of
+# a Google tag is removed first, so changing GOOGLE_TAG_ID never leaves two tags on a page.
+GOOGLE_TAG_ID = "GTM-WC9B9HH6"
+GOOGLE_TAG = f"""<script async src="https://www.googletagmanager.com/gtm.js?id={GOOGLE_TAG_ID}"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
+  function gtag(){{dataLayer.push(arguments);}}
   gtag('js', new Date());
 </script>"""
 
@@ -91,14 +92,21 @@ GOOGLE_TAG = """<head>
 def _insert_google_tag(app, exception):
     if exception is not None or app.builder.format != "html":
         return
+    import re
     from pathlib import Path
 
+    old_tag = re.compile(
+        r'<script async src="https://www\.googletagmanager\.com/gtm\.js\?id=[^"]+"></script>\s*'
+        r"<script>\s*window\.dataLayer.*?gtag\('js', new Date\(\)\);\s*</script>\n?",
+        re.S,
+    )
     for page in Path(app.outdir).rglob("*.html"):
         if "_static" in page.parts:
             continue
-        html = page.read_text(encoding="utf-8")
-        if "GTM-56GPKXCG" not in html and "<head>" in html:
-            page.write_text(html.replace("<head>", GOOGLE_TAG, 1), encoding="utf-8")
+        html = old_tag.sub("", page.read_text(encoding="utf-8"))
+        if "<head>" in html:
+            html = html.replace("<head>", "<head>\n" + GOOGLE_TAG, 1)
+        page.write_text(html, encoding="utf-8")
 
 
 def setup(app):
