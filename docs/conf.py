@@ -74,3 +74,32 @@ html_theme_options = {
     "pygments_dark_style": "monokai",
 }
 html_sidebars = {"index": [], "mission": [], "install": []}
+
+
+# --------------------------------------------------------------------------- Google tag
+# Google asks for its tag immediately after <head>.  Theme templates put their own tags first, so
+# the tag is inserted into every generated page once the build has finished.
+GOOGLE_TAG = """<head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56GPKXCG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>"""
+
+
+def _insert_google_tag(app, exception):
+    if exception is not None or app.builder.format != "html":
+        return
+    from pathlib import Path
+
+    for page in Path(app.outdir).rglob("*.html"):
+        if "_static" in page.parts:
+            continue
+        html = page.read_text(encoding="utf-8")
+        if "GTM-56GPKXCG" not in html and "<head>" in html:
+            page.write_text(html.replace("<head>", GOOGLE_TAG, 1), encoding="utf-8")
+
+
+def setup(app):
+    app.connect("build-finished", _insert_google_tag)
