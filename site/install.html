@@ -56,6 +56,13 @@
     <link rel="search" title="Search" href="search.html" />
     <link rel="next" title="Tutorials" href="auto_tutorials/index.html" />
     <link rel="prev" title="Mission" href="mission.html" />
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56GPKXCG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -439,9 +446,11 @@
   <section id="installation">
 <h1>Installation<a class="headerlink" href="#installation" title="Link to this heading">#</a></h1>
 <p>ExoRingPy needs Python 3.9 or newer, with NumPy, SciPy and Matplotlib (installed automatically).</p>
-<section id="from-github">
-<h2>From GitHub<a class="headerlink" href="#from-github" title="Link to this heading">#</a></h2>
-<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>git+https://github.com/vtech-ux/exoringpy
+<section id="from-pypi">
+<h2>From PyPI<a class="headerlink" href="#from-pypi" title="Link to this heading">#</a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>pip<span class="w"> </span>install<span class="w"> </span>exoringpy
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;exoringpy[bayes]&quot;</span><span class="w">   </span><span class="c1"># adds emcee and dynesty for MCMC / nested sampling</span>
+pip<span class="w"> </span>install<span class="w"> </span><span class="s2">&quot;exoringpy[data]&quot;</span><span class="w">    </span><span class="c1"># adds lightkurve for Kepler, K2 and TESS data</span>
 </pre></div>
 </div>
 </section>
@@ -481,7 +490,7 @@ pytest
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">exoringpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">er</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="n">model</span> <span class="o">=</span> <span class="n">er</span><span class="o">.</span><span class="n">TransitModel</span><span class="p">(</span><span class="n">rings</span><span class="o">=</span><span class="n">er</span><span class="o">.</span><span class="n">RingSystem</span><span class="p">())</span>
 <span class="gp">&gt;&gt;&gt; </span><span class="nb">round</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">model</span><span class="o">.</span><span class="n">light_curve</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)),</span> <span class="mi">5</span><span class="p">)</span>
-<span class="go">0.97889</span>
+<span class="go">0.97865</span>
 </pre></div>
 </div>
 </section>
@@ -534,7 +543,7 @@ pytest
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-github">From GitHub</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-pypi">From PyPI</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#from-a-local-copy-for-development">From a local copy (for development)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#optional-extras">Optional extras</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#check-it-works">Check it works</a></li>
@@ -571,6 +580,8 @@ pytest
     
   </p>
 </div>
+      
+        <div class="footer-item"><p class="analytics-notice">This site uses Google Analytics to understand how it is used.</p></div>
       
     </div>
   

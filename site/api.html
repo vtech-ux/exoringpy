@@ -55,6 +55,13 @@
     <link rel="index" title="Index" href="genindex.html" />
     <link rel="search" title="Search" href="search.html" />
     <link rel="prev" title="Validation" href="validation.html" />
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-56GPKXCG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -1078,6 +1085,12 @@ is <code class="docutils literal notranslate"><span class="pre">2</span> <span c
 </dd></dl>
 
 <dl class="py method">
+<dt class="sig sig-object py" id="exoringpy.limb_darkening.LimbDarkening.cumulative_r2">
+<span class="sig-name descname"><span class="pre">cumulative_r2</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">r2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/limb_darkening.html#LimbDarkening.cumulative_r2"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.limb_darkening.LimbDarkening.cumulative_r2" title="Link to this definition">#</a></dt>
+<dd><p>G as a function of r**2 (saves a square root in the hot loop of the geometry engine).</p>
+</dd></dl>
+
+<dl class="py method">
 <dt class="sig sig-object py" id="exoringpy.limb_darkening.LimbDarkening.is_physical">
 <span class="sig-name descname"><span class="pre">is_physical</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">n</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">512</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="_modules/exoringpy/limb_darkening.html#LimbDarkening.is_physical"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#exoringpy.limb_darkening.LimbDarkening.is_physical" title="Link to this definition">#</a></dt>
 <dd><p>True if the intensity is non-negative and non-increasing toward the limb.</p>
@@ -1452,6 +1465,7 @@ an observation needs to detect.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.limb_darkening.LimbDarkening"><code class="docutils literal notranslate"><span class="pre">LimbDarkening</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.limb_darkening.LimbDarkening.intensity"><code class="docutils literal notranslate"><span class="pre">LimbDarkening.intensity()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.limb_darkening.LimbDarkening.cumulative"><code class="docutils literal notranslate"><span class="pre">LimbDarkening.cumulative()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.limb_darkening.LimbDarkening.cumulative_r2"><code class="docutils literal notranslate"><span class="pre">LimbDarkening.cumulative_r2()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#exoringpy.limb_darkening.LimbDarkening.is_physical"><code class="docutils literal notranslate"><span class="pre">LimbDarkening.is_physical()</span></code></a></li>
 </ul>
 </li>
@@ -1508,6 +1522,8 @@ an observation needs to detect.</p>
     
   </p>
 </div>
+      
+        <div class="footer-item"><p class="analytics-notice">This site uses Google Analytics to understand how it is used.</p></div>
       
     </div>
   

@@ -67,7 +67,7 @@ html_theme_options = {
     "header_links_before_dropdown": 6,
     "show_toc_level": 2,
     "secondary_sidebar_items": ["page-toc"],
-    "footer_start": ["copyright"],
+    "footer_start": ["copyright", "analytics-notice"],
     "footer_end": ["sphinx-version"],
     "logo": {"text": "ExoRingPy"},
     "pygments_light_style": "friendly",
