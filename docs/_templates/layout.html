@@ -1,0 +1,10 @@
+{% extends "!layout.html" %}
+
+{# Add Vercel Web Analytics script to the head #}
+{% block extrahead %}
+  {{ super() }}
+  <script>
+    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+  </script>
+  <script defer src="/_vercel/insights/script.js"></script>
+{% endblock %}
