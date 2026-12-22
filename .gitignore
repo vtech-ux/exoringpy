@@ -15,6 +15,3 @@ docs/generated/
 site/.buildinfo*
 dist/
 
-# research scratch
-__pycache__/
-research/superpuffs/rnaas/
